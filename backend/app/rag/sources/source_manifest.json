@@ -1,0 +1,79 @@
+[
+    {
+        "filename": "niddk_kidney_anatomy.txt",
+        "title": "Your Kidneys and How They Work",
+        "organization": "National Institute of Diabetes and Digestive and Kidney Diseases",
+        "category": "normal",
+        "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",
+        "file": "niddk_kidney_anatomy.txt",
+        "extracted_characters": 4073,
+        "retrieved_date": "2026-12-05",
+        "encoding": "UTF-8"
+    },
+    {
+        "filename": "niddk_simple_kidney_cysts.txt",
+        "title": "Simple Kidney Cysts",
+        "organization": "National Institute of Diabetes and Digestive and Kidney Diseases",
+        "category": "cyst",
+        "url": "https://www.niddk.nih.gov/health-information/kidney-disease/simple-kidney-cysts",
+        "file": "niddk_simple_kidney_cysts.txt",
+        "extracted_characters": 7439,
+        "retrieved_date": "2026-12-05",
+        "encoding": "UTF-8"
+    },
+    {
+        "filename": "niddk_kidney_stones.txt",
+        "title": "Kidney Stones",
+        "organization": "National Institute of Diabetes and Digestive and Kidney Diseases",
+        "category": "stone",
+        "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones.",
+        "file": "niddk_kidney_stones.txt",
+        "extracted_characters": 2549,
+        "retrieved_date": "2026-12-05",
+        "encoding": "UTF-8"
+    },
+    {
+        "filename": "nci_renal_cell_cancer.txt",
+        "title": "Renal Cell Cancer Treatment - Patient Version",
+        "organization": "National Cancer Institute",
+        "category": "tumor",
+        "url": "https://www.cancer.gov/types/kidney/patient/kidney-treatment-pdq",
+        "file": "nci_renal_cell_cancer.txt",
+        "extracted_characters": 23654,
+        "retrieved_date": "2026-12-05",
+        "encoding": "UTF-8"
+    },
+    {
+        "filename": "nkf_kidney_function.txt",
+        "title": "Kidney Function",
+        "organization": "National Kidney Foundation",
+        "category": "normal",
+        "url": "https://www.kidney.org/kidney-topics/kidney-function",
+        "file": "nkf_kidney_function.txt",
+        "extracted_characters": 4217,
+        "retrieved_date": "2026-12-05",
+        "encoding": "UTF-8"
+    },
+    {
+        "filename": "nkf_simple_kidney_cysts.txt",
+        "title": "Simple Kidney Cysts",
+        "organization": "National Kidney Foundation",
+        "category": "cyst",
+        "url": "https://www.kidney.org/kidney-topics/simple-kidney-cysts",
+        "file": "nkf_simple_kidney_cysts.txt",
+        "extracted_characters": 2415,
+        "retrieved_date": "2026-12-05",
+        "encoding": "UTF-8"
+    },
+    {
+        "filename": "nkf_kidney_stones.txt",
+        "title": "Kidney Stones",
+        "organization": "National Kidney Foundation",
+        "category": "stone",
+        "url": "https://www.kidney.org/kidney-topics/kidney-stones",
+        "file": "nkf_kidney_stones.txt",
+        "extracted_characters": 13480,
+        "retrieved_date": "2026-12-05",
+        "encoding": "UTF-8"
+    }
+]
