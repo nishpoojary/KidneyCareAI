@@ -63,3 +63,8 @@ Thumbs.db
 !/trained_models/classifier/class_mapping.json
 !/trained_models/classifier/kidney_efficientnetb0_final.keras
 
+
+# Required RAG inference files
+!/backend/app/rag/embeddings/
+!/backend/app/rag/embeddings/kidney_knowledge.index
+!/backend/app/rag/embeddings/kidney_knowledge_metadata.json

@@ -1,4 +1,8 @@
-﻿import cv2
+﻿import os
+import shutil
+from pathlib import Path
+
+import cv2
 import numpy as np
 import pytesseract
 import pymupdf
@@ -7,9 +11,20 @@ from PIL import Image
 from io import BytesIO
 
 
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+tesseract_command = (
+    os.getenv("TESSERACT_CMD")
+    or shutil.which("tesseract")
 )
+
+if not tesseract_command and os.name == "nt":
+    windows_tesseract = Path(
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    )
+    if windows_tesseract.is_file():
+        tesseract_command = str(windows_tesseract)
+
+if tesseract_command:
+    pytesseract.pytesseract.tesseract_cmd = tesseract_command
 
 OCR_CONFIG = "--oem 3 --psm 6"
 

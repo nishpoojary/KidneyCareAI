@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.api.auth import get_current_user
 from app.database.connection import get_db
 from app.database.models import User, ScanRecord, OCRRecord
+from app.core.storage import UPLOAD_DIR, GRADCAM_DIR, REPORT_DIR, OCR_DIR
 
 
 router = APIRouter(
@@ -221,9 +222,9 @@ def delete_scan_history(
     db.commit()
 
     storage_roots = [
-        Path("D:/KidneyCareAI/uploads/images").resolve(),
-        Path("D:/KidneyCareAI/gradcam").resolve(),
-        Path("D:/KidneyCareAI/reports").resolve()
+        UPLOAD_DIR.resolve(),
+        GRADCAM_DIR.resolve(),
+        REPORT_DIR.resolve()
     ]
 
     for file_path in paths:
@@ -267,7 +268,7 @@ def delete_ocr_history(
         )
 
     file_path = Path(record.file_path).resolve()
-    storage_root = Path("D:/KidneyCareAI/storage/ocr").resolve()
+    storage_root = OCR_DIR.resolve()
 
     db.delete(record)
     db.commit()

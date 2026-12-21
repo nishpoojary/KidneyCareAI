@@ -22,12 +22,10 @@ from app.services.prediction_service import predict_kidney_ct
 from app.image_ai.gradcam_service import generate_gradcam
 from app.image_validation.validator import MAX_FILE_SIZE, validate_kidney_ct
 from app.rag.rag_service import KidneyRAGService
+from app.core.storage import UPLOAD_DIR
 
 
 router = APIRouter(prefix="/api", tags=["Kidney CT Analysis"])
-
-UPLOAD_DIR = Path("D:/KidneyCareAI/uploads/images")
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 

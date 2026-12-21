@@ -1,6 +1,6 @@
 ﻿
 from contextlib import asynccontextmanager
-from pathlib import Path
+import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,13 +13,17 @@ from app.api.history import router as history_router
 
 from app.database.connection import Base, engine
 from app.database import models
+from app.core.storage import UPLOAD_DIR, GRADCAM_DIR
 
 
-UPLOAD_DIR = Path("D:/KidneyCareAI/uploads/images")
-GRADCAM_DIR = Path("D:/KidneyCareAI/generated_reports/gradcam")
-
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-GRADCAM_DIR.mkdir(parents=True, exist_ok=True)
+cors_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173"
+    ).split(",")
+    if origin.strip()
+]
 
 
 @asynccontextmanager
@@ -38,10 +42,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -26,8 +26,7 @@ from reportlab.platypus import (
 from reportlab.platypus.tableofcontents import TableOfContents
 
 
-REPORT_DIR = Path("D:/KidneyCareAI/generated_reports/pdf")
-REPORT_DIR.mkdir(parents=True, exist_ok=True)
+from app.core.storage import REPORT_DIR
 
 NAVY = colors.HexColor("#123B50")
 TEAL = colors.HexColor("#087E8B")

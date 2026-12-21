@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import "./index.css";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
 const tabs = [
   { id: "original", label: "Original scan", field: "original_image_url" },
@@ -944,7 +944,7 @@ function App() {
                     <h3>Drop your CT image here</h3>
                     <p>or browse files from your computer</p>
                     <span className="browse-label">Browse files</span>
-                    <span className="file-format">JPG · JPEG · PNG</span>
+                    <span className="file-format">JPG Â· JPEG Â· PNG</span>
                   </div>
                 ) : (
                   <div className="selected-file">
@@ -1108,7 +1108,7 @@ function App() {
     <div className="ocr-file-details">
       <span className="ocr-upload-label">DOCUMENT READY FOR EXTRACTION</span>
       <strong>{ocrFile.name}</strong>
-      <span>{(ocrFile.size / 1024 / 1024).toFixed(2)} MB · PDF document</span>
+      <span>{(ocrFile.size / 1024 / 1024).toFixed(2)} MB Â· PDF document</span>
     </div>
     <span className="ocr-file-ready"><CheckCircle2 size={16} /> Ready</span>
     <button className="icon-button" onClick={event => { event.stopPropagation(); removeOcrFile(); }} aria-label="Remove PDF">
@@ -1227,7 +1227,7 @@ function App() {
                             <span className="ocr-page-method">
                               {page.method || "UNKNOWN"}
                             </span>
-                            <span className="ocr-expand">⌄</span>
+                            <span className="ocr-expand">âŒ„</span>
                           </summary>
                           <div className="ocr-page-content">
                             <pre>{page.text || "No text extracted from this page."}</pre>
@@ -1295,7 +1295,7 @@ function App() {
             <section className="section-block">
               <div className="section-title-row">
                 <div>
-                  <span className="section-kicker">01 · MODEL OUTPUT</span>
+                  <span className="section-kicker">01 Â· MODEL OUTPUT</span>
                   <h2>Classification analytics</h2>
                   <p>Comparison of the four category scores returned by the model.</p>
                 </div>
@@ -1369,7 +1369,7 @@ function App() {
             <section className="section-block">
               <div className="section-title-row">
                 <div>
-                  <span className="section-kicker">02 · VISUAL EXPLANATION</span>
+                  <span className="section-kicker">02 Â· VISUAL EXPLANATION</span>
                   <h2>Explore the CT visualization</h2>
                   <p>Switch between the original scan and model attention visualizations.</p>
                 </div>
@@ -1445,7 +1445,7 @@ function App() {
             <section className="section-block">
               <div className="section-title-row">
                 <div>
-                  <span className="section-kicker">03 · KNOWLEDGE RETRIEVAL</span>
+                  <span className="section-kicker">03 Â· KNOWLEDGE RETRIEVAL</span>
                   <h2>Medical knowledge insights</h2>
                   <p>
                     General educational information retrieved using the
@@ -1494,7 +1494,7 @@ function App() {
                       <details className="knowledge-details">
                         <summary>
                           <span>Read full passage</span>
-                          <span className="knowledge-expand-icon">⌄</span>
+                          <span className="knowledge-expand-icon">âŒ„</span>
                         </summary>
                         <p className="knowledge-full-content">{passage.content}</p>
                       </details>
@@ -1586,7 +1586,7 @@ function App() {
               <div className="report-panel">
                 <div className="report-icon"><FileText size={28} /></div>
                 <div className="report-copy">
-                  <span className="section-kicker">04 · YOUR DOCUMENT</span>
+                  <span className="section-kicker">04 Â· YOUR DOCUMENT</span>
                   <h2>Your analysis report is ready</h2>
                   <p>
                     Generate and download a PDF containing the classification
@@ -1625,7 +1625,7 @@ function App() {
 
       <footer className="footer">
         <div className="footer-inner">
-          <span>KidneyCare AI <span className="footer-separator">·</span> Research interface</span>
+          <span>KidneyCare AI <span className="footer-separator">Â·</span> Research interface</span>
           <span>AI-generated results require professional review</span>
         </div>
       </footer>
@@ -1634,4 +1634,3 @@ function App() {
 }
 
 export default App;
-
